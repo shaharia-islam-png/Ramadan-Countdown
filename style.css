@@ -1,0 +1,317 @@
+/* --- General Styles and Variables --- */
+:root {
+    --primary-bg: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+    --container-bg: rgba(255, 255, 255, 0.1);
+    --text-color: #f0f0f0;
+    --accent-color: #d4af37;
+    --time-block-bg: rgba(0, 0, 0, 0.2);
+    --time-block-border: rgba(255, 255, 255, 0.2);
+    --font-primary: 'Poppins', sans-serif;
+    --font-secondary: 'Hind Siliguri', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-secondary);
+    background: var(--primary-bg);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- Main Title --- */
+.title {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-primary);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    z-index: 100;
+    white-space: nowrap;
+}
+
+/* --- Layout Sections --- */
+
+/* Search Section: Default View */
+.search-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.search-section.hidden {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+}
+
+.main-content {
+    padding-top: 7rem;
+    padding-bottom: 2rem;
+    min-height: 100vh;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out, visibility 0.8s ease-out;
+    position: relative; 
+    animation: fadeInUp 1s ease-out;
+}
+
+.main-content.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* --- Add Button (Top Right) --- */
+.add-btn {
+    position: absolute;
+    bottom: 20px;   
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    color: var(--primary-bg);
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, background-color 0.3s;
+    z-index: 10;
+}
+
+.add-btn:hover {
+    transform: rotate(90deg) scale(1.1);
+    background-color: #f5d879;
+}
+
+/* --- Search Container --- */
+.search-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 350px;
+     animation: fadeIn 1.5s ease-out;
+}
+
+.search-container input,
+.search-container button {
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--time-block-border);
+    background: var(--container-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+    font-family: var(--font-secondary);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.search-container input::placeholder {
+    color: rgba(240, 240, 240, 0.6);
+}
+
+.search-container input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.search-container button {
+    background: var(--accent-color);
+    color: var(--primary-bg);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+.search-container button:hover {
+    background-color: #f5d879;
+    transform: translateY(-2px);
+}
+
+/* --- Main Container --- */
+.container {
+    background: var(--container-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem 3rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    max-width: 1000px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+header h2 {
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+header h2 i {
+    color: var(--accent-color);
+    margin-right: 10px;
+}
+
+.location {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    min-height: 1.5rem;
+}
+
+.prayer-times-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: stretch; 
+    gap: 2rem;
+}
+
+.prayer-time-card {
+    background: var(--time-block-bg);
+    border: 1px solid var(--time-block-border);
+    border-radius: 15px;
+    padding: 2rem;
+    flex: 1;
+    max-width: 450px;
+    text-align: center;
+        opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease-out;
+}
+
+.main-content.visible .prayer-time-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.main-content.visible .iftar-card {
+    transition-delay: 0.2s;
+}
+
+.prayer-time-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.prayer-time-card h3 {
+    font-family: var(--font-primary);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.prayer-time-card h3 i {
+    margin-right: 8px;
+    color: var(--accent-color);
+}
+
+.prayer-time-display {
+    font-family: var(--font-primary);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+}
+
+/* --- Countdown Timer --- */
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.time-block {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 1rem;
+    min-width: 75px;
+    transition: transform 0.3s ease;
+}
+
+.time-block:hover {
+    transform: scale(1.05);
+}
+
+.time {
+    display: block;
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+.time.flip-animation {
+    animation: flip 0.6s ease-in-out;
+}
+
+@keyframes flip {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(90deg); }
+    100% { transform: rotateX(0deg); }
+}
+
+.time-block p {
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+/* --- Audio Element --- */
+audio {
+    display: none;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .title { font-size: 2.5rem; top: 15px; }
+    .main-content { padding-top: 6rem; }
+    .container { padding: 1.5rem 2rem; width: 95%; }
+    header h2 { font-size: 1.5rem; }
+    .prayer-times-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    .prayer-time-card {
+        width: 100%;
+        max-width: 400px;
+    }
+    .time { font-size: 1.5rem; }
+    .time-block p { font-size: 0.6rem; }
+     .add-btn {
+        width: 45px;     
+        height: 45px;
+        font-size: 1rem;  
+        bottom: 15px;    
+        right: 15px;      
+    }
+}

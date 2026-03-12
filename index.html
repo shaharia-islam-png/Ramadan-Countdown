@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayer Times Countdown</title>
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <h1 class="title">Ramadan Mubarak</h1>
+
+  
+    <div class="search-section" id="search-section">
+        <div class="search-container">
+            <input type="text" id="city-input" placeholder="City (e.g., Dhaka)">
+            <input type="text" id="country-input" placeholder="Country (e.g., Bangladesh)">
+            <button id="search-btn"><i class="fas fa-search"></i> Search</button>
+        </div>
+    </div>
+
+    <div class="main-content" id="main-content">
+     
+        <button class="add-btn" id="add-btn" title="Change Location">
+            <i class="fas fa-plus"></i>
+
+        </button>
+
+        <div class="container">
+            <header>
+                <h2><i class="fas fa-moon"></i> Prayer Times for</h2>
+                <p class="location" id="current-location"></p>
+            </header>
+
+            <main>
+             
+                <div class="prayer-times-wrapper">
+                 
+                    <div class="prayer-time-card sehri-card">
+                        <h3><i class="fas fa-cloud-sun"></i> Remaining time for Sehri</h3>
+                        <p class="prayer-time-display" id="sehri-time-display">Today's Sehri last time: --:--</p>
+                        <div class="countdown">
+                            <div class="time-block">
+                                <span class="time" id="sehri-hours">00</span>
+                                <p>Hours</p>
+                            </div>
+                            <div class="time-block">
+                                <span class="time" id="sehri-minutes">00</span>
+                                <p>Minutes</p>
+                            </div>
+                            <div class="time-block">
+                                <span class="time" id="sehri-seconds">00</span>
+                                <p>Seconds</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="prayer-time-card iftar-card">
+                        <h3><i class="fas fa-moon"></i> Waiting for Iftar</h3>
+                        <p class="prayer-time-display" id="iftar-time-display">Today's Iftar time: --:--</p>
+                        <div class="countdown">
+                            <div class="time-block">
+                                <span class="time" id="iftar-hours">00</span>
+                                <p>Hours</p>
+                            </div>
+                            <div class="time-block">
+                                <span class="time" id="iftar-minutes">00</span>
+                                <p>Minutes</p>
+                            </div>
+                            <div class="time-block">
+                                <span class="time" id="iftar-seconds">00</span>
+                                <p>Seconds</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <audio id="iftar-audio" preload="auto" src="iftar-tune.mp3"></audio>
+    <script src="function.js"></script>
+</body>
+</html>
